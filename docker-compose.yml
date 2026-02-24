@@ -2,6 +2,7 @@ version: '3.8'
 services:
   postgres:
     image: pgvector/pgvector:pg16
+    container_name: rag_pg
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

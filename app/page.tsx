@@ -21,8 +21,9 @@ export default function Chat() {
       <div className="space-y-4">
         {messages.map(m => {
           const textParts = m.parts.filter(p => p.type === 'text');
-          const toolParts = m.parts.filter(p => p.type.startsWith('tool-'));
-          
+
+          const toolParts = m.parts.filter(p => (p as any).type?.startsWith('tool-')) as any[];
+
           return (
             <div key={m.id} className="whitespace-pre-wrap">
               <div>
